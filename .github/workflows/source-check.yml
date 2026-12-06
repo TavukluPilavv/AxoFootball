@@ -47,7 +47,7 @@ jobs:
               print(f"PASS: {path}")
 
           checks = {
-              files[1]: ("SetPassTarget", "ClearPassTarget", "GetPassDirection"),
+              files[1]: ("SetPassTarget", "ClearPassTarget", "GetPassDirection", "BeginKickCharge", "ReleaseKickCharge", "CancelKickCharge", "ThroughPass"),
               files[3]: ("class FootballTeammateAI", "SetSupportAnchor"),
               files[4]: ("class FootballGoalkeeperController", "SetGoalCenter"),
           }
@@ -56,4 +56,12 @@ jobs:
               for symbol in required_symbols:
                   if symbol not in source:
                       raise SystemExit(f"Missing {symbol} in {path}")
+          touch_source = files[2].read_text(encoding="utf-8")
+          for symbol in ("BeginGroundPass", "BeginLoftedPass", "BeginThroughPass", "BeginShot", "ReleaseKick", "CancelKick", "joystickDoubleTapWindow"):
+              if symbol not in touch_source:
+                  raise SystemExit(f"Missing {symbol} in {files[2]}")
+          ball_source = files[0].read_text(encoding="utf-8")
+          for symbol in ("ThroughPass", "power01"):
+              if symbol not in ball_source:
+                  raise SystemExit(f"Missing {symbol} in {files[0]}")
           print("PASS: gameplay API checks")
