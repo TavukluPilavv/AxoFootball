@@ -9,8 +9,10 @@ namespace AxoFootball
         [Header("Score and clock UI")]
         [SerializeField] private Text homeScoreText;
         [SerializeField] private Text awayScoreText;
-        [SerializeField] private Text matchClockText;\n        [SerializeField] private Text matchStatusText;
-        [SerializeField] private float matchLengthSeconds = 300f;\n        [SerializeField, Min(0f)] private float halfTimePauseSeconds = 8f;
+        [SerializeField] private Text matchClockText;
+        [SerializeField] private Text matchStatusText;
+        [SerializeField] private float matchLengthSeconds = 300f;
+        [SerializeField, Min(0f)] private float halfTimePauseSeconds = 8f;
 
         [Header("Match audio")]
         [SerializeField] private AudioSource audioSource;
@@ -30,7 +32,15 @@ namespace AxoFootball
         private int awayScore;
         private float timeRemaining;
         private bool matchRunning;
-        private bool goalSequenceRunning;\n        private bool halfTimeTriggered;\n        private bool halfTimePause;\n        private bool matchFinished;\n\n        public int HomeScore => homeScore;\n        public int AwayScore => awayScore;\n        public float TimeRemaining => timeRemaining;\n        public bool IsMatchRunning => matchRunning;
+        private bool goalSequenceRunning;
+        private bool halfTimeTriggered;
+        private bool halfTimePause;
+        private bool matchFinished;
+
+        public int HomeScore => homeScore;
+        public int AwayScore => awayScore;
+        public float TimeRemaining => timeRemaining;
+        public bool IsMatchRunning => matchRunning;
 
         private void Start()
         {
@@ -75,7 +85,20 @@ namespace AxoFootball
             UpdateUI();
         }
 
-        public void PauseMatch() { if (!matchFinished) matchRunning = false; }\n\n        public void ResumeMatch() { if (!matchFinished && !halfTimePause) matchRunning = true; }\n\n        private IEnumerator ResumeSecondHalf()\n        {\n            yield return new WaitForSeconds(halfTimePauseSeconds);\n            if (matchFinished) yield break;\n            halfTimePause = false;\n            if (matchStatusText != null) matchStatusText.text = "2. YARI";\n            PlayWhistle();\n        }\n\n        private IEnumerator RestartAfterGoal()
+        public void PauseMatch() { if (!matchFinished) matchRunning = false; }
+
+        public void ResumeMatch() { if (!matchFinished && !halfTimePause) matchRunning = true; }
+
+        private IEnumerator ResumeSecondHalf()
+        {
+            yield return new WaitForSeconds(halfTimePauseSeconds);
+            if (matchFinished) yield break;
+            halfTimePause = false;
+            if (matchStatusText != null) matchStatusText.text = "2. YARI";
+            PlayWhistle();
+        }
+
+        private IEnumerator RestartAfterGoal()
         {
             yield return new WaitForSeconds(restartDelay);
             ResetKickoff();
