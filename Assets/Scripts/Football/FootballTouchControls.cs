@@ -7,6 +7,7 @@ namespace AxoFootball
     {
         [SerializeField] private FootballPlayerController player;
         [SerializeField] private FootballTeamController teamController;
+        [SerializeField] private FootballTackleController tackleController;
 
         [Header("Action labels")]
         [SerializeField] private Text kickActionLabel;
@@ -124,6 +125,7 @@ namespace AxoFootball
         public void LoftedPass() { if (CurrentPlayer != null) CurrentPlayer.Pass(true); }
         public void ThroughPass() { if (CurrentPlayer != null) CurrentPlayer.ThroughPass(); }
         public void Shoot() { if (CurrentPlayer != null) CurrentPlayer.Shoot(); }
+        public void Tackle() { if (tackleController != null) tackleController.TryTackle(); }
         public void ToggleCloseControl() { if (CurrentPlayer != null) CurrentPlayer.ToggleCloseControl(); }
         public void SwitchPlayer() { if (teamController != null) teamController.SwitchToClosestPlayer(); }
         public void SwitchToNextPlayer() { if (teamController != null) teamController.SwitchToNextPlayer(); }
