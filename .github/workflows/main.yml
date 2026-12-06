@@ -74,6 +74,10 @@ jobs:
           chmod -R u+rwX Godot
           ./Godot_v4.3-stable_linux.x86_64 --headless --editor --path "$GITHUB_WORKSPACE/Godot" --quit
           ./Godot_v4.3-stable_linux.x86_64 --headless --verbose --path "$GITHUB_WORKSPACE/Godot" --export-debug Android "$GITHUB_WORKSPACE/build/AxoFootball.apk"
+          GODOT_ANDROID_KEYSTORE_DEBUG_PATH="$HOME/.android/debug.keystore" \
+          GODOT_ANDROID_KEYSTORE_DEBUG_USER="androiddebugkey" \
+          GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD="android" \
+          ./Godot_v4.3-stable_linux.x86_64 --headless --verbose --path "$GITHUB_WORKSPACE/Godot" --export-debug Android "$GITHUB_WORKSPACE/build/AxoFootball.apk"
           test -s "$GITHUB_WORKSPACE/build/AxoFootball.apk"
           ls -lh "$GITHUB_WORKSPACE/build/AxoFootball.apk"
 
