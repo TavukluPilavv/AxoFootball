@@ -10,14 +10,14 @@ namespace AxoFootball
         [SerializeField] private Transform ownGoal;
         [SerializeField] private Transform supportAnchor;
 
-        [Header("Movement")]
+        [Header("Tactical role")]\n        [SerializeField] private PlayerRole role = PlayerRole.Support;\n        [SerializeField] private float defensiveLineDistance = 7f;\n        [SerializeField] private float wingerWidth = 5f;\n        [SerializeField] private float roleChangeSmoothness = 5f;\n\n        [Header("Movement")]
         [SerializeField] private float moveSpeed = 4.2f;
         [SerializeField] private float turnSpeed = 8f;
         [SerializeField] private float supportDistance = 3.5f;
         [SerializeField] private float sideOffset = 2f;
         [SerializeField] private float stopDistance = 0.35f;
 
-        private Rigidbody body;
+        private Rigidbody body;\n        private bool teamHasPossession;
 
         private void Awake()
         {
@@ -42,7 +42,7 @@ namespace AxoFootball
                 : ball.transform.position - attackDirection * supportDistance + right * sideOffset;
 
             desiredPosition.y = body.position.y;
-            Vector3 offset = desiredPosition - body.position;
+            desiredPosition = Vector3.Lerp(body.position, desiredPosition, roleChangeSmoothness * Time.fixedDeltaTime);\n            Vector3 offset = desiredPosition - body.position;
             if (offset.magnitude > stopDistance)
             {
                 Vector3 step = offset.normalized * moveSpeed * Time.fixedDeltaTime;
@@ -59,7 +59,7 @@ namespace AxoFootball
             }
         }
 
-        public void SetBall(FootballBall targetBall) => ball = targetBall;
+        public void SetBall(FootballBall targetBall) => ball = targetBall;\n        public void SetRole(PlayerRole newRole) => role = newRole;\n        public void SetTeamHasPossession(bool value) => teamHasPossession = value;
         public void SetSupportAnchor(Transform anchor) => supportAnchor = anchor;
     }
 }
