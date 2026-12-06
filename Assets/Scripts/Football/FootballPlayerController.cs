@@ -12,7 +12,7 @@ namespace AxoFootball {
   [Header("Kick charge")] [SerializeField,Min(0.1f)] private float maximumChargeTime=1.25f;
   [SerializeField,Range(0.1f,1f)] private float minimumKickPower=0.25f;
   private Rigidbody body; private Vector2 moveInput; private bool sprinting; private bool closeControl=true;
-  private bool isCharging; private float chargeElapsed; private KickType chargedKick;
+  private bool isCharging; private float chargeElapsed; private KickType chargedKick;\n  private bool controlActive=true; private bool pressureHeld;
   public float KickCharge01 => isCharging ? Mathf.Clamp01(chargeElapsed/maximumChargeTime) : 0f;
   public bool IsChargingKick => isCharging;
   private void Awake(){ body=GetComponent<Rigidbody>(); body.constraints|=RigidbodyConstraints.FreezeRotationX|RigidbodyConstraints.FreezeRotationZ; body.interpolation=RigidbodyInterpolation.Interpolate; }
@@ -25,7 +25,7 @@ namespace AxoFootball {
    if(Input.GetKeyDown(KeyCode.E))Pass(false); if(Input.GetKeyDown(KeyCode.Q))Pass(true); if(Input.GetKeyDown(KeyCode.Space))Shoot();
   }
   private void FixedUpdate(){
-   Vector3 direction=new Vector3(moveInput.x,0f,moveInput.y);
+   Vector3 direction=new Vector3(moveInput.x,0f,moveInput.y);\n   if(pressureHeld && ball!=null){ Vector3 toBall=ball.transform.position-transform.position; toBall.y=0f; if(toBall.sqrMagnitude>0.04f) direction=toBall.normalized; }
    if(direction.sqrMagnitude>0.01f){ Vector3 velocity=direction*moveSpeed*(sprinting?sprintMultiplier:1f); body.velocity=new Vector3(velocity.x,body.velocity.y,velocity.z); Quaternion target=Quaternion.LookRotation(direction,Vector3.up); body.MoveRotation(Quaternion.Slerp(body.rotation,target,turnSpeed*Time.fixedDeltaTime)); }
    else body.velocity=new Vector3(0f,body.velocity.y,0f);
    UpdateDribble();
@@ -48,7 +48,7 @@ namespace AxoFootball {
   public void ThroughPass(){if(CanPlayBall())ball.ThroughPass(GetPassDirection());}
   public void SetPassTarget(Transform teammate){passTarget=teammate!=transform?teammate:null;}
   public void ClearPassTarget(){passTarget=null;}
-  public void SetKeyboardInputEnabled(bool value)=>readKeyboardInput=value;
+  public void SetKeyboardInputEnabled(bool value)=>readKeyboardInput=value;\n  public void SetControlActive(bool value){ controlActive=value; readKeyboardInput=value; if(!value){moveInput=Vector2.zero;sprinting=false;pressureHeld=false;CancelKickCharge();} }\n  public void SetPressure(bool value){pressureHeld=value;if(value)sprinting=true;else sprinting=false;}
   public void SetMoveInput(Vector2 value)=>moveInput=Vector2.ClampMagnitude(value,1f);
   public void SetSprint(bool value)=>sprinting=value;
   public void SetCloseControl(bool value)=>closeControl=value;
