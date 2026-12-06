@@ -1,59 +1,43 @@
-name: AxoFootball Android APK
+name: Build Godot Android APK
 
 on:
   workflow_dispatch:
   push:
     branches:
       - main
-    paths:
-      - "Assets/**"
-      - "Packages/**"
-      - "ProjectSettings/**"
-      - ".github/workflows/main.yml"
-
-permissions:
-  contents: read
 
 jobs:
-  build-android:
-    name: Build Android APK
+  build:
+    name: Export Android APK
     runs-on: ubuntu-22.04
+    container:
+      image: barichello/godot-ci:4.2.1-stable
     steps:
-      - name: Checkout repository
+      - name: Checkout Repository
         uses: actions/checkout@v4
-
-      - name: Check Unity license secret
-        env:
-          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
-        run: |
-          if [ -z "$UNITY_LICENSE" ]; then
-            echo "::error::UNITY_LICENSE secret is missing. Add your Unity Personal license file contents in Settings > Secrets and variables > Actions > New repository secret."
-            exit 1
-          fi
-
-      - name: Build APK with Unity
-        uses: game-ci/unity-builder@v4
-        env:
-          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
         with:
-          projectPath: .
-          unityVersion: 2022.3.62f1
-          targetPlatform: Android
-          buildMethod: AxoFootball.Editor.AxoFootballProjectSetup.BuildAndroid
-          allowDirtyBuild: true
+          submodules: recursive
 
-      - name: List files to check APK location
+      - name: Create Build Directory
+        run: mkdir -p build
+
+      - name: Setup Android SDK and Export
         run: |
-          echo "Proje dizinindeki APK dosyaları aranıyor..."
-          find . -name "*.apk"
+          mkdir -p ~/.local/share/godot/export_templates/
+          mkdir -p ~/.config/godot/
+          
+          # Android export templates indiriliyor
+          wget https://github.com/godotengine/godot/releases/download/4.2.1-stable/Godot_v4.2.1-stable_export_templates.tpz
+          unzip Godot_v4.2.1-stable_export_templates.tpz
+          mv templates ~/.local/share/godot/export_templates/4.2.1.stable
+
+          # Godot ile APK build alınıyor
+          godot --headless --export-release "Android" build/AxoFootball.apk
 
       - name: Upload APK to Actions
         uses: actions/upload-artifact@v4
         with:
           name: AxoFootball-Android-APK
-          path: |
-            Build/AxoFootball.apk
-            Build/*.apk
-            *.apk
+          path: build/AxoFootball.apk
           if-no-files-found: error
           retention-days: 14
