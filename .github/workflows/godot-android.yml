@@ -26,6 +26,8 @@ jobs:
 
       - name: Install Android build dependencies
         uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
 
       - name: Download Godot 4.3 and export templates
         shell: bash
