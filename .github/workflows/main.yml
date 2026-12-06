@@ -42,10 +42,18 @@ jobs:
           buildMethod: AxoFootball.Editor.AxoFootballProjectSetup.BuildAndroid
           allowDirtyBuild: true
 
+      - name: List files to check APK location
+        run: |
+          echo "Proje dizinindeki APK dosyaları aranıyor..."
+          find . -name "*.apk"
+
       - name: Upload APK to Actions
         uses: actions/upload-artifact@v4
         with:
           name: AxoFootball-Android-APK
-          path: Build/AxoFootball.apk
+          path: |
+            Build/AxoFootball.apk
+            Build/*.apk
+            *.apk
           if-no-files-found: error
           retention-days: 14
