@@ -42,6 +42,15 @@ namespace AxoFootball
         public float TimeRemaining => timeRemaining;
         public bool IsMatchRunning => matchRunning;
 
+        public void ConfigurePresentation(Text homeScore, Text awayScore, Text clock, Text status)
+        {
+            homeScoreText = homeScore;
+            awayScoreText = awayScore;
+            matchClockText = clock;
+            matchStatusText = status;
+            UpdateUI();
+        }
+
         private void Start()
         {
             timeRemaining = Mathf.Max(1f, matchLengthSeconds);
