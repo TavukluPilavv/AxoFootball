@@ -62,7 +62,7 @@ jobs:
               files[3]: ("class FootballTeammateAI", "SetSupportAnchor", "SetRole", "SetTeamHasPossession", "PlayerRole"),
               files[4]: ("class FootballGoalkeeperController", "SetGoalCenter"),
               files[5]: ("class FootballTeamController", "SwitchToNextPlayer", "SwitchToClosestPlayer", "PressurePressed", "PressureReleased"),
-              files[6]: ("class FootballMatchManager", "RegisterGoal", "StartMatch", "RestartAfterGoal", "ResumeSecondHalf", "PauseMatch", "ResumeMatch", "MAÇ BİTTİ"),
+              files[6]: ("class FootballMatchManager", "RegisterGoal", "StartMatch", "RestartAfterGoal", "ResumeSecondHalf", "PauseMatch", "ResumeMatch", "ConfigurePresentation", "MAÇ BİTTİ"),
               files[7]: ("class FootballGoalTrigger", "OnTriggerEnter"),
               files[8]: ("class FootballMatchRules", "AwardRestart", "RegisterFoul", "GetYellowCardCount"),
               files[9]: ("class FootballBoundaryTrigger", "OnTriggerEnter", "RestartType"),
@@ -71,7 +71,7 @@ jobs:
               files[12]: ("class FootballTeamSelection", "SelectHomeTeam", "SelectAwayTeam", "ShowSelection"),
               files[13]: ("class AxoFootballStadiumBuilder", "BuildStadium", "BuildFloodlights", "BuildPenaltyArea"),
               files[14]: ("class AxoFootballTeamIdentity", "AXO"),
-              files[15]: ("class AxoFootballMatchPresentation", "BuildInterface", "CreateTeamButton", "ConfigurePresentation"),
+              files[15]: ("class AxoFootballMatchPresentation", "BuildInterface", "CreateTeamButton"),
           }
           for path, required_symbols in checks.items():
               source = path.read_text(encoding="utf-8")
