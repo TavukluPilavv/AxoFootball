@@ -18,7 +18,11 @@ namespace AxoFootball
         [SerializeField] private Image sprintStateFill;
         [SerializeField] private Image pressureStateFill;
 
-        [Header("Stamina display")]\n        [SerializeField] private Image staminaFill;\n        [SerializeField] private Text staminaLabel;\n\n        [Header("Joystick")]
+        [Header("Stamina display")]
+        [SerializeField] private Image staminaFill;
+        [SerializeField] private Text staminaLabel;
+
+        [Header("Joystick")]
         [SerializeField, Min(0.05f)] private float joystickDoubleTapWindow = 0.32f;
         [SerializeField, Range(0.05f, 1f)] private float joystickTapThreshold = 0.2f;
 
@@ -35,14 +39,18 @@ namespace AxoFootball
             if (player != null) player.SetKeyboardInputEnabled(false);
             SetPowerBar(0f);
             SetStateBar(sprintStateFill, false);
-            SetStateBar(pressureStateFill, false);\n            SetStaminaBar(1f);
+            SetStateBar(pressureStateFill, false);
+            SetStaminaBar(1f);
             RefreshLabels();
         }
 
         private void Update()
         {
             FootballPlayerController active = CurrentPlayer;
-            SetPowerBar(active != null ? active.KickCharge01 : 0f);\n            float stamina = active != null ? active.Stamina01 : 1f;\n            SetStaminaBar(stamina);\n            if (staminaLabel != null) staminaLabel.text = "DAYANIKLILIK " + Mathf.RoundToInt(stamina * 100f) + "%";
+            SetPowerBar(active != null ? active.KickCharge01 : 0f);
+            float stamina = active != null ? active.Stamina01 : 1f;
+            SetStaminaBar(stamina);
+            if (staminaLabel != null) staminaLabel.text = "DAYANIKLILIK " + Mathf.RoundToInt(stamina * 100f) + "%";
             if (kickActionLabel != null)
                 kickActionLabel.text = active != null && active.IsChargingKick
                     ? active.ChargedKickLabel + "  " + Mathf.RoundToInt(active.KickCharge01 * 100f) + "%"
@@ -157,7 +165,12 @@ namespace AxoFootball
             if (kickPowerFill != null) kickPowerFill.fillAmount = Mathf.Clamp01(value);
         }
 
-        private void SetStaminaBar(float value)\n        {\n            if (staminaFill != null) staminaFill.fillAmount = Mathf.Clamp01(value);\n        }\n\n        private void SetStateBar(Image bar, bool active)
+        private void SetStaminaBar(float value)
+        {
+            if (staminaFill != null) staminaFill.fillAmount = Mathf.Clamp01(value);
+        }
+
+        private void SetStateBar(Image bar, bool active)
         {
             if (bar != null) bar.fillAmount = active ? 1f : 0f;
         }
