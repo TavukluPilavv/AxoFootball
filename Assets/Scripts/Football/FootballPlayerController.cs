@@ -34,9 +34,15 @@ namespace AxoFootball
         private KickType chargedKick;
         private bool pressureHeld;
         private bool sentOff;
+        private bool controlActive = true;
 
         public float KickCharge01 => isCharging ? Mathf.Clamp01(chargeElapsed / maximumChargeTime) : 0f;
         public bool IsChargingKick => isCharging;
+        public bool IsSprinting => sprinting;
+        public bool IsPressuring => pressureHeld;
+        public float Movement01 => moveInput.magnitude;
+        public bool HasBall => ball != null && CanPlayBall();
+        public string ChargedKickLabel => chargedKick.ToString();
 
         private void Awake()
         {
@@ -47,9 +53,8 @@ namespace AxoFootball
 
         private void Update()
         {
-            if (sentOff) return;
             if (isCharging) chargeElapsed = Mathf.Min(chargeElapsed + Time.deltaTime, maximumChargeTime);
-            if (!readKeyboardInput) return;
+            if (sentOff || !controlActive || !readKeyboardInput) return;
 
             moveInput = Vector2.ClampMagnitude(
                 new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")), 1f);
@@ -62,7 +67,12 @@ namespace AxoFootball
 
         private void FixedUpdate()
         {
-            if (sentOff) { body.velocity = new Vector3(0f, body.velocity.y, 0f); return; }
+            if (sentOff || !controlActive)
+            {
+                body.velocity = new Vector3(0f, body.velocity.y, 0f);
+                return;
+            }
+
             Vector3 direction = new Vector3(moveInput.x, 0f, moveInput.y);
             if (pressureHeld && ball != null)
             {
@@ -109,7 +119,7 @@ namespace AxoFootball
 
         public void BeginKickCharge(KickType type)
         {
-            if (!CanPlayBall()) return;
+            if (!controlActive || sentOff || !CanPlayBall()) return;
             chargedKick = type;
             chargeElapsed = 0f;
             isCharging = true;
@@ -118,11 +128,11 @@ namespace AxoFootball
         public void ReleaseKickCharge()
         {
             if (!isCharging) return;
-            float power = Mathf.Lerp(minimumKickPower, 1f, Mathf.Clamp01(chargeElapsed / maximumChargeTime));
+            float power = Mathf.Lerp(minimumKickPower, 1f, KickCharge01);
             KickType kick = chargedKick;
             isCharging = false;
             chargeElapsed = 0f;
-            if (!CanPlayBall()) return;
+            if (!controlActive || sentOff || !CanPlayBall()) return;
 
             switch (kick)
             {
@@ -139,9 +149,10 @@ namespace AxoFootball
         public void ClearPassTarget() { passTarget = null; }
         public void SetKeyboardInputEnabled(bool value) { readKeyboardInput = value; }
 
+        // Selection and keyboard input are deliberately independent for mobile play.
         public void SetControlActive(bool value)
         {
-            readKeyboardInput = value;
+            controlActive = value;
             if (!value)
             {
                 moveInput = Vector2.zero;
@@ -151,11 +162,31 @@ namespace AxoFootball
             }
         }
 
-        public void SetPressure(bool value) { if (sentOff) return; pressureHeld = value; sprinting = value; }
-        public void SetSentOff(bool value) { sentOff = value; if (value) { moveInput = Vector2.zero; sprinting = false; pressureHeld = false; CancelKickCharge(); } }
+        public void SetPressure(bool value)
+        {
+            if (sentOff || !controlActive) return;
+            pressureHeld = value;
+            if (value) sprinting = true;
+        }
+
+        public void SetSentOff(bool value)
+        {
+            sentOff = value;
+            if (value)
+            {
+                moveInput = Vector2.zero;
+                sprinting = false;
+                pressureHeld = false;
+                CancelKickCharge();
+            }
+        }
+
         public bool IsSentOff => sentOff;
-        public void SetMoveInput(Vector2 value) { moveInput = Vector2.ClampMagnitude(value, 1f); }
-        public void SetSprint(bool value) { sprinting = value; }
+        public void SetMoveInput(Vector2 value)
+        {
+            if (controlActive && !sentOff) moveInput = Vector2.ClampMagnitude(value, 1f);
+        }
+        public void SetSprint(bool value) { if (controlActive && !sentOff) sprinting = value; }
         public void SetCloseControl(bool value) { closeControl = value; }
         public void ToggleCloseControl() { closeControl = !closeControl; }
 
