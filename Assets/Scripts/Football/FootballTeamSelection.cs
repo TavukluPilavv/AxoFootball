@@ -13,7 +13,9 @@ namespace AxoFootball
         [SerializeField] private string homeTeamName = "AXO BLUE FC";
         [SerializeField] private string awayTeamName = "AXO PURPLE FC";
 
-        public string HomeTeamName => homeTeamName;\n        public string AwayTeamName => awayTeamName;\n        public string SelectedTeam { get; private set; }
+        public string HomeTeamName => homeTeamName;
+        public string AwayTeamName => awayTeamName;
+        public string SelectedTeam { get; private set; }
         public bool HasSelectedTeam => !string.IsNullOrEmpty(SelectedTeam);
 
         private void Start()
