@@ -1,6 +1,7 @@
 #if UNITY_EDITOR
 using UnityEditor;
 using UnityEditor.SceneManagement;
+using UnityEditor.Build.Reporting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.IO;
@@ -32,6 +33,29 @@ namespace AxoFootball.Editor
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
             Debug.Log("AxoFootball starter scenes created. Add AxoFootballMainMenu to the menu scene and AxoFootballStadiumBuilder + match systems to the match scene.");
+        }
+
+        // Called by GitHub Actions after Unity opens the project in batch mode.
+        public static void BuildAndroid()
+        {
+            Setup();
+            Directory.CreateDirectory("Build");
+            string[] scenes =
+            {
+                Scenes + "/AxoFootballMenu.unity",
+                Scenes + "/AxoFootballMatch.unity"
+            };
+            BuildPlayerOptions options = new BuildPlayerOptions
+            {
+                scenes = scenes,
+                locationPathName = "Build/AxoFootball.apk",
+                target = BuildTarget.Android,
+                options = BuildOptions.None
+            };
+            BuildReport report = BuildPipeline.BuildPlayer(options);
+            if (report.summary.result != BuildResult.Succeeded)
+                throw new System.Exception("AxoFootball Android build failed: " + report.summary.result);
+            Debug.Log("AxoFootball APK created at Build/AxoFootball.apk");
         }
 
         private static void CreateScene(string name, bool menu)
