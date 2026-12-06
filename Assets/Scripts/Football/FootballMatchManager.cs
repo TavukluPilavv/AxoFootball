@@ -42,6 +42,11 @@ namespace AxoFootball
         public float TimeRemaining => timeRemaining;
         public bool IsMatchRunning => matchRunning;
 
+        public int HomeScore => homeScore;
+        public int AwayScore => awayScore;
+        public float TimeRemaining => timeRemaining;
+        public bool IsMatchRunning => matchRunning;
+
         private void Start()
         {
             timeRemaining = Mathf.Max(1f, matchLengthSeconds);
@@ -54,9 +59,19 @@ namespace AxoFootball
             if (!matchRunning || halfTimePause || matchFinished) return;
             timeRemaining = Mathf.Max(0f, timeRemaining - Time.deltaTime);
             UpdateClock();
+            if (!halfTimeTriggered && timeRemaining <= Mathf.Max(1f, matchLengthSeconds) * 0.5f)
+            {
+                halfTimeTriggered = true;
+                halfTimePause = true;
+                if (matchStatusText != null) matchStatusText.text = "DEVRE ARASI";
+                PlayWhistle();
+                StartCoroutine(ResumeSecondHalf());
+            }
             if (timeRemaining <= 0f)
             {
                 matchRunning = false;
+                matchFinished = true;
+                if (matchStatusText != null) matchStatusText.text = "MAÇ BİTTİ";
                 PlayWhistle();
             }
         }
@@ -80,7 +95,11 @@ namespace AxoFootball
             awayScore = 0;
             timeRemaining = Mathf.Max(1f, matchLengthSeconds);
             goalSequenceRunning = false;
+            halfTimeTriggered = false;
+            halfTimePause = false;
+            matchFinished = false;
             matchRunning = true;
+            if (matchStatusText != null) matchStatusText.text = "1. YARI";
             ResetKickoff();
             UpdateUI();
         }
