@@ -1,0 +1,48 @@
+name: AxoFootball source checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  source-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Validate core C# source structure
+        shell: python
+        run: |
+          from pathlib import Path
+          import re
+          files = [
+              Path("Assets/Scripts/Football/FootballBall.cs"),
+              Path("Assets/Scripts/Football/FootballPlayerController.cs"),
+              Path("Assets/Scripts/Football/FootballTouchControls.cs"),
+          ]
+          for path in files:
+              if not path.is_file():
+                  raise SystemExit(f"Missing required source file: {path}")
+              source = path.read_text(encoding="utf-8")
+              cleaned = re.sub(r'//.*?$|/\*.*?\*/|"(?:\\\\.|[^"\\\\])*"', '', source,
+                               flags=re.MULTILINE | re.DOTALL)
+              depth = 0
+              for char in cleaned:
+                  if char == "{":
+                      depth += 1
+                  elif char == "}":
+                      depth -= 1
+                      if depth < 0:
+                          raise SystemExit(f"Unbalanced braces in {path}")
+              if depth != 0:
+                  raise SystemExit(f"Unbalanced braces in {path}")
+              if "namespace AxoFootball" not in source:
+                  raise SystemExit(f"Expected namespace missing in {path}")
+              print(f"PASS: {path}")
+          player = files[1].read_text(encoding="utf-8")
+          for required in ("SetPassTarget", "ClearPassTarget", "GetPassDirection"):
+              if required not in player:
+                  raise SystemExit(f"Missing teammate passing API: {required}")
+          print("PASS: teammate passing API")
