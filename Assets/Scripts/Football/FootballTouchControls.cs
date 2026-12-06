@@ -49,7 +49,7 @@ namespace AxoFootball
 
         public void ToggleCloseControl()
         {
-            if (player != null) player.SetCloseControl(true);
+            if (player != null) player.ToggleCloseControl();
         }
     }
 }
