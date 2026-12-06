@@ -29,7 +29,36 @@ A realistic 3D football game project targeting **PC and Android**.
 
 The desktop prototype uses Unity's legacy Input Manager. For Android, add a UI joystick and buttons, attach `FootballTouchControls` to a scene object, assign the player, and wire the joystick's Vector2 change to `Move`, joystick release to `StopMoving`, and action buttons to `GroundPass`, `LoftedPass`, `Shoot`, `SprintPressed` and `SprintReleased`. The touch bridge disables keyboard polling automatically.
 
-## New gameplay systems\n- Select the nearest controlled teammate or cycle to the next player with `FootballTeamController`.\n- Hold the pressure control to move the selected player toward the ball.\n- `FootballGoalkeeperController` predicts the ball position and performs a proximity-based automatic save impulse.\n- `FootballGoalTrigger` reports goals to `FootballMatchManager`, which updates the score and clock, plays assigned audio clips, and resets kickoff positions.\n\n## App icon\n- Original icon artwork source: `Assets/AppIcon/AxoFootballIcon.svg`.\n- Import the SVG in Unity (install the 2D Vector package if your Unity version requires it), then use the imported sprite/texture in Player Settings > Icon.\n\n## Unity wiring for the match prototype\n1. Add `FootballTeamController` to a scene object; assign every controllable teammate and the match ball.\n2. Assign that team controller to `FootballTouchControls`. Connect UI buttons to `SwitchPlayer`, `PressurePressed`, and `PressureReleased`; connect pass/shoot buttons to Pointer Down and Pointer Up charge methods.\n3. Put `FootballGoalkeeperController` on a goalkeeper with a Rigidbody and assign the ball and goal-center transform.\n4. Add `FootballGoalTrigger` to each goal's trigger collider. Set `scoringTeam` to 0 or 1 and assign the same `FootballMatchManager`.\n5. Assign score/clock Text fields, audio clips, kickoff ball position, and matching player spawn transforms in the match manager Inspector.\n\n## Planned milestones
+## New gameplay systems
+- Select the nearest controlled teammate or cycle to the next player with `FootballTeamController`.
+- Hold the pressure control to move the selected player toward the ball.
+- `FootballGoalkeeperController` predicts the ball position and performs a proximity-based automatic save impulse.
+- `FootballGoalTrigger` reports goals to `FootballMatchManager`, which updates the score and clock, plays assigned audio clips, and resets kickoff positions.
+
+## App icon
+- Original icon artwork source: `Assets/AppIcon/AxoFootballIcon.svg`.
+- Import the SVG in Unity (install the 2D Vector package if your Unity version requires it), then use the imported sprite/texture in Player Settings > Icon.
+
+## Unity wiring for the match prototype
+1. Add `FootballTeamController` to a scene object; assign every controllable teammate and the match ball.
+2. Assign that team controller to `FootballTouchControls`. Connect UI buttons to `SwitchPlayer`, `PressurePressed`, and `PressureReleased`; connect pass/shoot buttons to Pointer Down and Pointer Up charge methods.
+3. Put `FootballGoalkeeperController` on a goalkeeper with a Rigidbody and assign the ball and goal-center transform.
+4. Add `FootballGoalTrigger` to each goal's trigger collider. Set `scoringTeam` to 0 or 1 and assign the same `FootballMatchManager`.
+5. Assign score/clock Text fields, audio clips, kickoff ball position, and matching player spawn transforms in the match manager Inspector.
+
+## Referee and restart rules
+- `FootballBoundaryTrigger` can award throw-ins, corners, goal kicks, and free kicks at Inspector-assigned restart spots.
+- `FootballMatchRules` displays the awarded restart and plays an assigned whistle clip.
+- `RegisterFoul` issues yellow cards, sends a player off after a second yellow, or applies a direct red card.
+- Sent-off players stop receiving movement input and cannot continue playing.
+
+## Unity setup for match rules
+1. Add `FootballMatchRules` to a scene object and assign the ball, message UI, AudioSource, and whistle clip.
+2. Place trigger colliders on the touchlines and goal-line areas. Add `FootballBoundaryTrigger` and choose the restart type and awarded team for each area.
+3. Assign a restart marker Transform to each trigger so the ball is placed at the correct location.
+4. Connect foul detection or referee UI events to `RegisterFoul(offender, directRed)`. This prototype does not yet decide fouls automatically.
+
+## Planned milestones
 1. Core movement, ball physics, passing, dribbling and shooting
 2. Tackling, goalkeeper and teammate AI
 3. Match rules, score, timer and team selection
