@@ -14,6 +14,7 @@ namespace AxoFootball
         [SerializeField] private FootballBall ball;
         [SerializeField] private float controlDistance = 1.65f;
         [SerializeField] private Transform ballControlPoint;
+        [SerializeField] private Transform passTarget;
         [SerializeField] private float dribbleForce = 18f;
         [SerializeField] private float dribbleDamping = 3f;
         [SerializeField] private bool readKeyboardInput = true;
@@ -81,7 +82,8 @@ namespace AxoFootball
         public void Pass(bool lofted)
         {
             if (!CanPlayBall()) return;
-            Vector3 direction = GetPlayDirection();
+
+            Vector3 direction = GetPassDirection();
             if (lofted) ball.LoftedPass(direction);
             else ball.GroundPass(direction);
         }
@@ -90,6 +92,18 @@ namespace AxoFootball
         {
             if (!CanPlayBall()) return;
             ball.Shoot(GetPlayDirection());
+        }
+
+        /// <summary>Assign the teammate that should receive the next pass.</summary>
+        public void SetPassTarget(Transform teammate)
+        {
+            passTarget = teammate != transform ? teammate : null;
+        }
+
+        /// <summary>Return to passing in the player's movement/facing direction.</summary>
+        public void ClearPassTarget()
+        {
+            passTarget = null;
         }
 
         public void SetKeyboardInputEnabled(bool value) => readKeyboardInput = value;
@@ -102,6 +116,18 @@ namespace AxoFootball
         {
             return ball != null &&
                    Vector3.Distance(transform.position, ball.transform.position) <= controlDistance + 0.35f;
+        }
+
+        private Vector3 GetPassDirection()
+        {
+            if (passTarget != null)
+            {
+                Vector3 toTeammate = passTarget.position - ball.transform.position;
+                toTeammate.y = 0f;
+                if (toTeammate.sqrMagnitude > 0.001f) return toTeammate.normalized;
+            }
+
+            return GetPlayDirection();
         }
 
         private Vector3 GetPlayDirection()
