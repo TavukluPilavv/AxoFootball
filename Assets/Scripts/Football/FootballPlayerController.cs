@@ -16,6 +16,7 @@ namespace AxoFootball
         [SerializeField] private Transform ballControlPoint;
         [SerializeField] private float dribbleForce = 18f;
         [SerializeField] private float dribbleDamping = 3f;
+        [SerializeField] private bool readKeyboardInput = true;
 
         private Rigidbody body;
         private Vector2 moveInput;
@@ -31,6 +32,8 @@ namespace AxoFootball
 
         private void Update()
         {
+            if (!readKeyboardInput) return;
+
             moveInput = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
             moveInput = Vector2.ClampMagnitude(moveInput, 1f);
             sprinting = Input.GetKey(KeyCode.LeftShift);
@@ -89,6 +92,7 @@ namespace AxoFootball
             ball.Shoot(GetPlayDirection());
         }
 
+        public void SetKeyboardInputEnabled(bool value) => readKeyboardInput = value;
         public void SetMoveInput(Vector2 value) => moveInput = Vector2.ClampMagnitude(value, 1f);
         public void SetSprint(bool value) => sprinting = value;
         public void SetCloseControl(bool value) => closeControl = value;
