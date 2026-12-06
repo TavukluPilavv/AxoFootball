@@ -40,7 +40,8 @@ namespace AxoFootball
         private KickType chargedKick;
         private bool pressureHeld;
         private bool sentOff;
-        private bool controlActive = true;\n        private float currentStamina;
+        private bool controlActive = true;
+        private float currentStamina;
 
         public float KickCharge01 => isCharging ? Mathf.Clamp01(chargeElapsed / maximumChargeTime) : 0f;
         public bool IsChargingKick => isCharging;
@@ -48,18 +49,22 @@ namespace AxoFootball
         public bool IsPressuring => pressureHeld;
         public float Movement01 => moveInput.magnitude;
         public bool HasBall => ball != null && CanPlayBall();
-        public string ChargedKickLabel => chargedKick.ToString();\n        public float Stamina01 => maximumStamina > 0f ? Mathf.Clamp01(currentStamina / maximumStamina) : 0f;\n        public bool IsExhausted => Stamina01 <= minimumSprintStamina01;
+        public string ChargedKickLabel => chargedKick.ToString();
+        public float Stamina01 => maximumStamina > 0f ? Mathf.Clamp01(currentStamina / maximumStamina) : 0f;
+        public bool IsExhausted => Stamina01 <= minimumSprintStamina01;
 
         private void Awake()
         {
             body = GetComponent<Rigidbody>();
             body.constraints |= RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
-            body.interpolation = RigidbodyInterpolation.Interpolate;\n            currentStamina = Mathf.Max(1f, maximumStamina);
+            body.interpolation = RigidbodyInterpolation.Interpolate;
+            currentStamina = Mathf.Max(1f, maximumStamina);
         }
 
         private void Update()
         {
-            if (isCharging) chargeElapsed = Mathf.Min(chargeElapsed + Time.deltaTime, maximumChargeTime);\n            UpdateStamina(Time.deltaTime);
+            if (isCharging) chargeElapsed = Mathf.Min(chargeElapsed + Time.deltaTime, maximumChargeTime);
+            UpdateStamina(Time.deltaTime);
             if (sentOff || !controlActive || !readKeyboardInput) return;
 
             moveInput = Vector2.ClampMagnitude(
@@ -99,7 +104,18 @@ namespace AxoFootball
             UpdateDribble();
         }
 
-        private void UpdateStamina(float deltaTime)\n        {\n            bool activelySprinting = sprinting && moveInput.sqrMagnitude > 0.04f && !sentOff && controlActive;\n            if (activelySprinting)\n            {\n                currentStamina = Mathf.Max(0f, currentStamina - sprintStaminaDrain * deltaTime);\n                if (Stamina01 <= minimumSprintStamina01) sprinting = false;\n            }\n            else currentStamina = Mathf.Min(maximumStamina, currentStamina + staminaRecovery * deltaTime);\n        }\n\n        private void UpdateDribble()
+        private void UpdateStamina(float deltaTime)
+        {
+            bool activelySprinting = sprinting && moveInput.sqrMagnitude > 0.04f && !sentOff && controlActive;
+            if (activelySprinting)
+            {
+                currentStamina = Mathf.Max(0f, currentStamina - sprintStaminaDrain * deltaTime);
+                if (Stamina01 <= minimumSprintStamina01) sprinting = false;
+            }
+            else currentStamina = Mathf.Min(maximumStamina, currentStamina + staminaRecovery * deltaTime);
+        }
+
+        private void UpdateDribble()
         {
             if (ball == null || !closeControl ||
                 Vector3.Distance(transform.position, ball.transform.position) > controlDistance) return;
