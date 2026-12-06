@@ -29,6 +29,7 @@ jobs:
               Path("Assets/Scripts/Football/FootballGoalTrigger.cs"),
               Path("Assets/Scripts/Football/FootballMatchRules.cs"),
               Path("Assets/Scripts/Football/FootballBoundaryTrigger.cs"),
+              Path("Assets/Scripts/Football/FootballAnimationBridge.cs"),
           ]
 
           for path in files:
@@ -60,6 +61,7 @@ jobs:
               files[7]: ("class FootballGoalTrigger", "OnTriggerEnter"),
               files[8]: ("class FootballMatchRules", "AwardRestart", "RegisterFoul", "GetYellowCardCount"),
               files[9]: ("class FootballBoundaryTrigger", "OnTriggerEnter", "RestartType"),
+              files[10]: ("class FootballAnimationBridge", "SetFloat", "SetBool"),
           }
           for path, required_symbols in checks.items():
               source = path.read_text(encoding="utf-8")
@@ -67,9 +69,12 @@ jobs:
                   if symbol not in source:
                       raise SystemExit(f"Missing {symbol} in {path}")
           touch_source = files[2].read_text(encoding="utf-8")
-          for symbol in ("BeginGroundPass", "BeginLoftedPass", "BeginThroughPass", "BeginShot", "ReleaseKick", "CancelKick", "joystickDoubleTapWindow"):
+          for symbol in ("BeginGroundPass", "BeginLoftedPass", "BeginThroughPass", "BeginShot", "ReleaseKick", "CancelKick", "joystickDoubleTapWindow", "kickPowerFill", "sprintStateFill", "pressureStateFill", "DEPAR", "BASKI"):
               if symbol not in touch_source:
                   raise SystemExit(f"Missing {symbol} in {files[2]}")
+          player_source = files[1].read_text(encoding="utf-8")
+          if "controlActive = value" not in player_source or "readKeyboardInput = value" in player_source:
+              raise SystemExit("Player selection must not toggle keyboard input")
           ball_source = files[0].read_text(encoding="utf-8")
           for symbol in ("ThroughPass", "power01"):
               if symbol not in ball_source:
