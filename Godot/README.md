@@ -15,3 +15,5 @@ This is an early playable prototype, not a finished eFootball-scale game. Player
 
 ## Continuous integration
 The repository workflow builds a debug Android APK with Godot 4.3 and uploads it as the `AxoFootball-Android-APK` artifact.
+
+Android CI setup is maintained in `.github/workflows/godot-android.yml`.
