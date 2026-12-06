@@ -10,10 +10,10 @@ namespace AxoFootball
         [SerializeField] private GameObject awayTeamRoot;
         [SerializeField] private GameObject selectionPanel;
         [SerializeField] private Text selectedTeamLabel;
-        [SerializeField] private string homeTeamName = "AXO BLUE";
-        [SerializeField] private string awayTeamName = "AXO PURPLE";
+        [SerializeField] private string homeTeamName = "AXO BLUE FC";
+        [SerializeField] private string awayTeamName = "AXO PURPLE FC";
 
-        public string SelectedTeam { get; private set; }
+        public string HomeTeamName => homeTeamName;\n        public string AwayTeamName => awayTeamName;\n        public string SelectedTeam { get; private set; }
         public bool HasSelectedTeam => !string.IsNullOrEmpty(SelectedTeam);
 
         private void Start()
