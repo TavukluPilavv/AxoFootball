@@ -34,7 +34,10 @@ jobs:
               Path("Assets/Scripts/Football/FootballTeamSelection.cs"),
               Path("Assets/Scripts/Football/AxoFootballStadiumBuilder.cs"),
               Path("Assets/Scripts/Football/AxoFootballTeamIdentity.cs"),
-              Path("Assets/Scripts/Football/AxoFootballMatchPresentation.cs"),\n              Path("Assets/Scripts/Football/AxoFootballProceduralPlayer.cs"),\n              Path("Assets/Scripts/Football/AxoFootballMainMenu.cs"),\n              Path("Assets/Editor/AxoFootballProjectSetup.cs"),
+              Path("Assets/Scripts/Football/AxoFootballMatchPresentation.cs"),
+              Path("Assets/Scripts/Football/AxoFootballProceduralPlayer.cs"),
+              Path("Assets/Scripts/Football/AxoFootballMainMenu.cs"),
+              Path("Assets/Editor/AxoFootballProjectSetup.cs"),
           ]
 
           for path in files:
@@ -71,7 +74,10 @@ jobs:
               files[12]: ("class FootballTeamSelection", "SelectHomeTeam", "SelectAwayTeam", "ShowSelection"),
               files[13]: ("class AxoFootballStadiumBuilder", "BuildStadium", "BuildFloodlights", "BuildPenaltyArea"),
               files[14]: ("class AxoFootballTeamIdentity", "AXO"),
-              files[15]: ("class AxoFootballMatchPresentation", "BuildInterface", "CreateTeamButton"),\n              files[16]: ("class AxoFootballProceduralPlayer", "BuildVisual", "animationRate"),\n              files[17]: ("class AxoFootballMainMenu", "BuildMenu", "StartGame", "QuitGame"),\n              files[18]: ("class AxoFootballProjectSetup", "Setup", "CreateScene", "AxoFootballMatch"),
+              files[15]: ("class AxoFootballMatchPresentation", "BuildInterface", "CreateTeamButton"),
+              files[16]: ("class AxoFootballProceduralPlayer", "BuildVisual", "animationRate"),
+              files[17]: ("class AxoFootballMainMenu", "BuildMenu", "StartGame", "QuitGame"),
+              files[18]: ("class AxoFootballProjectSetup", "Setup", "CreateScene", "AxoFootballMatch"),
           }
           for path, required_symbols in checks.items():
               source = path.read_text(encoding="utf-8")
