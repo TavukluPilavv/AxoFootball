@@ -57,7 +57,11 @@ namespace AxoFootball
         private void ApplyActivePlayer()
         {
             for (int i = 0; i < teamPlayers.Length; i++)
-                if (teamPlayers[i] != null) teamPlayers[i].SetControlActive(i == activeIndex);
+            {
+                if (teamPlayers[i] == null) continue;
+                teamPlayers[i].SetKeyboardInputEnabled(false);
+                teamPlayers[i].SetControlActive(i == activeIndex);
+            }
         }
     }
 }
