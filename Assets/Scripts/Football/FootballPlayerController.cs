@@ -32,7 +32,8 @@ namespace AxoFootball
         private bool isCharging;
         private float chargeElapsed;
         private KickType chargedKick;
-        private bool pressureHeld;\n        private bool sentOff;
+        private bool pressureHeld;
+        private bool sentOff;
 
         public float KickCharge01 => isCharging ? Mathf.Clamp01(chargeElapsed / maximumChargeTime) : 0f;
         public bool IsChargingKick => isCharging;
@@ -46,6 +47,7 @@ namespace AxoFootball
 
         private void Update()
         {
+            if (sentOff) return;
             if (isCharging) chargeElapsed = Mathf.Min(chargeElapsed + Time.deltaTime, maximumChargeTime);
             if (!readKeyboardInput) return;
 
@@ -60,6 +62,7 @@ namespace AxoFootball
 
         private void FixedUpdate()
         {
+            if (sentOff) { body.velocity = new Vector3(0f, body.velocity.y, 0f); return; }
             Vector3 direction = new Vector3(moveInput.x, 0f, moveInput.y);
             if (pressureHeld && ball != null)
             {
@@ -148,7 +151,9 @@ namespace AxoFootball
             }
         }
 
-        public void SetPressure(bool value) { if (sentOff) return; pressureHeld = value; sprinting = value; }\n        public void SetSentOff(bool value) { sentOff = value; if (value) { moveInput = Vector2.zero; sprinting = false; pressureHeld = false; CancelKickCharge(); } }\n        public bool IsSentOff => sentOff;
+        public void SetPressure(bool value) { if (sentOff) return; pressureHeld = value; sprinting = value; }
+        public void SetSentOff(bool value) { sentOff = value; if (value) { moveInput = Vector2.zero; sprinting = false; pressureHeld = false; CancelKickCharge(); } }
+        public bool IsSentOff => sentOff;
         public void SetMoveInput(Vector2 value) { moveInput = Vector2.ClampMagnitude(value, 1f); }
         public void SetSprint(bool value) { sprinting = value; }
         public void SetCloseControl(bool value) { closeControl = value; }
