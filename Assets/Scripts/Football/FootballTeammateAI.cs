@@ -5,6 +5,7 @@ namespace AxoFootball
     [RequireComponent(typeof(Rigidbody))]
     public class FootballTeammateAI : MonoBehaviour
     {
+        public enum PlayerRole { Support, Defender, Winger }
         [Header("References")]
         [SerializeField] private FootballBall ball;
         [SerializeField] private Transform ownGoal;
@@ -44,9 +45,22 @@ namespace AxoFootball
             if (attackDirection.sqrMagnitude < 0.001f) attackDirection = transform.forward;
 
             Vector3 right = Vector3.Cross(Vector3.up, attackDirection).normalized;
-            Vector3 desiredPosition = supportAnchor != null
-                ? supportAnchor.position
-                : ball.transform.position - attackDirection * supportDistance + right * sideOffset;
+            Vector3 desiredPosition;
+            if (supportAnchor != null) desiredPosition = supportAnchor.position;
+            else if (role == PlayerRole.Defender || !teamHasPossession)
+            {
+                Vector3 goalPosition = ownGoal != null ? ownGoal.position : transform.position - attackDirection * defensiveLineDistance;
+                Vector3 goalToBall = ball.transform.position - goalPosition;
+                goalToBall.y = 0f;
+                if (goalToBall.sqrMagnitude < 0.001f) goalToBall = -attackDirection;
+                desiredPosition = goalPosition + goalToBall.normalized * defensiveLineDistance + right * sideOffset;
+            }
+            else
+            {
+                float width = role == PlayerRole.Winger ? wingerWidth : sideOffset;
+                float distance = role == PlayerRole.Winger ? supportDistance * 0.65f : supportDistance;
+                desiredPosition = ball.transform.position - attackDirection * distance + right * width;
+            }
 
             desiredPosition.y = body.position.y;
             desiredPosition = Vector3.Lerp(body.position, desiredPosition, roleChangeSmoothness * Time.fixedDeltaTime);
