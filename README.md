@@ -85,6 +85,19 @@ The desktop prototype uses Unity's legacy Input Manager. For Android, add a UI j
 - The presentation uses Unity UI (uGUI) and creates an EventSystem if one is not already present. It uses original AxoFootball colors and layout rather than copying eFootball branding, licensed clubs, or proprietary assets.
 - For a playable scene, you still need to add player/ball prefabs, colliders, Rigidbody components, goal triggers, spawn points, camera and mobile input bindings. The generated stadium and HUD do not automatically create a complete match simulation.
 
+## One-click Unity starter setup (PC + Android)
+This repository now includes a Unity project skeleton targeting **Unity 2022.3.62f1**:
+- `Packages/manifest.json` installs Unity UI and required built-in modules.
+- `ProjectSettings/ProjectVersion.txt` pins the editor version.
+- `Assets/Editor/AxoFootballProjectSetup.cs` adds **AxoFootball > Setup Project and Create Starter Scenes**. Open the project in Unity, wait for package import, then run that command to create enabled menu and match starter scenes and set application identifiers.
+- `AxoFootballMainMenu` creates an original title menu with Play and Quit buttons.
+- `AxoFootballProceduralPlayer` creates a simple capsule-based player visual with a procedural run cycle. Add it to a player object with `FootballPlayerController`; select team kit colors in the Inspector.
+- The generated match scene includes the procedural stadium and match presentation. Add and wire player/ball prefabs, goals, team roots, `FootballMatchManager`, camera target, and touch controls before expecting a complete match.
+- **PC build:** in Unity, open File > Build Settings, select Windows/Mac/Linux, ensure both starter scenes are enabled, then Build.
+- **Android build:** install Android Build Support (SDK, NDK and OpenJDK) in Unity Hub, switch Build Settings to Android, set orientation and package settings, then Build. Test on a real device.
+
+### Graphics and asset status
+The procedural footballer is a lightweight placeholder mesh made from primitives, not eFootball-quality scanned/rigged 3D athletes. The stadium and UI are original prototype graphics. High-fidelity player models, detailed crowd/stadium assets, motion-captured animation clips, audio, and device-tested APK/PC binaries are not included. Add original or properly licensed assets to reach production visual quality. The procedural player animation does not require an Animator Controller; the optional `FootballAnimationBridge` still requires a correctly configured Animator and animation clips.
 ## Planned milestones
 1. Core movement, ball physics, passing, dribbling and shooting
 2. Tackling, goalkeeper and teammate AI
