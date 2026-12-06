@@ -27,7 +27,7 @@ A realistic 3D football game project targeting **PC and Android**.
 - **Space**: shoot
 - **Left Ctrl**: close-control dribble toggle
 
-The scripts currently use Unity's legacy Input Manager for a quick desktop prototype. For Android, create on-screen joystick and action buttons and route their values into the same controller methods. Mobile UI and a complete playable scene are the next milestone.
+The desktop prototype uses Unity's legacy Input Manager. For Android, add a UI joystick and buttons, attach `FootballTouchControls` to a scene object, assign the player, and wire the joystick's Vector2 change to `Move`, joystick release to `StopMoving`, and action buttons to `GroundPass`, `LoftedPass`, `Shoot`, `SprintPressed` and `SprintReleased`. The touch bridge disables keyboard polling automatically.
 
 ## Planned milestones
 1. Core movement, ball physics, passing, dribbling and shooting
