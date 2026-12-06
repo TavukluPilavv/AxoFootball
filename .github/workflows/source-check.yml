@@ -53,11 +53,11 @@ jobs:
               print(f"PASS: {path}")
 
           checks = {
-              files[1]: ("SetPassTarget", "ClearPassTarget", "GetPassDirection", "BeginKickCharge", "ReleaseKickCharge", "CancelKickCharge", "ThroughPass"),
-              files[3]: ("class FootballTeammateAI", "SetSupportAnchor"),
+              files[1]: ("SetPassTarget", "ClearPassTarget", "GetPassDirection", "BeginKickCharge", "ReleaseKickCharge", "CancelKickCharge", "ThroughPass", "Stamina01", "UpdateStamina"),
+              files[3]: ("class FootballTeammateAI", "SetSupportAnchor", "SetRole", "SetTeamHasPossession", "PlayerRole"),
               files[4]: ("class FootballGoalkeeperController", "SetGoalCenter"),
               files[5]: ("class FootballTeamController", "SwitchToNextPlayer", "SwitchToClosestPlayer", "PressurePressed", "PressureReleased"),
-              files[6]: ("class FootballMatchManager", "RegisterGoal", "StartMatch", "RestartAfterGoal"),
+              files[6]: ("class FootballMatchManager", "RegisterGoal", "StartMatch", "RestartAfterGoal", "ResumeSecondHalf", "PauseMatch", "ResumeMatch", "MAÇ BİTTİ"),
               files[7]: ("class FootballGoalTrigger", "OnTriggerEnter"),
               files[8]: ("class FootballMatchRules", "AwardRestart", "RegisterFoul", "GetYellowCardCount"),
               files[9]: ("class FootballBoundaryTrigger", "OnTriggerEnter", "RestartType"),
@@ -69,7 +69,7 @@ jobs:
                   if symbol not in source:
                       raise SystemExit(f"Missing {symbol} in {path}")
           touch_source = files[2].read_text(encoding="utf-8")
-          for symbol in ("BeginGroundPass", "BeginLoftedPass", "BeginThroughPass", "BeginShot", "ReleaseKick", "CancelKick", "joystickDoubleTapWindow", "kickPowerFill", "sprintStateFill", "pressureStateFill", "DEPAR", "BASKI"):
+          for symbol in ("BeginGroundPass", "BeginLoftedPass", "BeginThroughPass", "BeginShot", "ReleaseKick", "CancelKick", "joystickDoubleTapWindow", "kickPowerFill", "sprintStateFill", "pressureStateFill", "staminaFill", "staminaLabel", "DAYANIKLILIK", "DEPAR", "BASKI"):
               if symbol not in touch_source:
                   raise SystemExit(f"Missing {symbol} in {files[2]}")
           player_source = files[1].read_text(encoding="utf-8")
