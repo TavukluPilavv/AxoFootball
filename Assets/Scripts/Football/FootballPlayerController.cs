@@ -96,6 +96,7 @@ namespace AxoFootball
         public void SetMoveInput(Vector2 value) => moveInput = Vector2.ClampMagnitude(value, 1f);
         public void SetSprint(bool value) => sprinting = value;
         public void SetCloseControl(bool value) => closeControl = value;
+        public void ToggleCloseControl() => closeControl = !closeControl;
 
         private bool CanPlayBall()
         {
