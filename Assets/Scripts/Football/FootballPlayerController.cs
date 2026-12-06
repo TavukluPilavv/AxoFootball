@@ -166,7 +166,6 @@ namespace AxoFootball
         {
             if (sentOff || !controlActive) return;
             pressureHeld = value;
-            if (value) sprinting = true;
         }
 
         public void SetSentOff(bool value)
