@@ -33,11 +33,11 @@ The desktop prototype uses Unity's legacy Input Manager. For Android, add a UI j
 - Select the nearest controlled teammate or cycle to the next player with `FootballTeamController`.
 - Hold the pressure control to move the selected player toward the ball.
 - Mobile action labels can show kick type, kick charge percentage, sprint state, and pressure state with separate UI fill bars.
-- `FootballAnimationBridge` forwards movement, sprint, ball-control, pressure, and kick-charge states to an Animator.
+- `FootballAnimationBridge` forwards movement, sprint, ball-control, pressure, and kick-charge states to an Animator.\n- Sprinting consumes stamina; stamina recovers while not sprinting, and the mobile HUD can show the current stamina percentage.\n- `FootballTeammateAI` supports Support, Defender, and Winger roles, with optional support anchors and possession-state input.\n- `FootballMatchManager` supports halftime, second-half restart, full-time status, and pause/resume calls.
 - `FootballGoalkeeperController` predicts the ball position and performs a proximity-based automatic save impulse.
 - `FootballGoalTrigger` reports goals to `FootballMatchManager`, which updates the score and clock, plays assigned audio clips, and resets kickoff positions.
 
-## App icon
+## Stamina, tactics and match flow setup\n- Assign a Filled Image and optional Text to `staminaFill` and `staminaLabel` on `FootballTouchControls`.\n- Tune `maximumStamina`, `sprintStaminaDrain`, and `staminaRecovery` on each `FootballPlayerController`. Sprinting drains stamina only while moving; the player returns to normal speed when stamina is exhausted.\n- Set each AI player role to Support, Defender, or Winger. Optionally assign `ownGoal`, `supportAnchor`, and call `SetTeamHasPossession(bool)` when your match logic knows which team has the ball.\n- Assign `matchStatusText` on `FootballMatchManager` to display first half, halftime, second half, and full-time messages. `PauseMatch()` and `ResumeMatch()` can be connected to pause-menu buttons.\n\n## App icon
 - Original icon artwork source: `Assets/AppIcon/AxoFootballIcon.svg`.
 - Import the SVG in Unity (install the 2D Vector package if your Unity version requires it), then use the imported sprite/texture in Player Settings > Icon.
 
