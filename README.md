@@ -32,6 +32,8 @@ The desktop prototype uses Unity's legacy Input Manager. For Android, add a UI j
 ## New gameplay systems
 - Select the nearest controlled teammate or cycle to the next player with `FootballTeamController`.
 - Hold the pressure control to move the selected player toward the ball.
+- Mobile action labels can show kick type, kick charge percentage, sprint state, and pressure state with separate UI fill bars.
+- `FootballAnimationBridge` forwards movement, sprint, ball-control, pressure, and kick-charge states to an Animator.
 - `FootballGoalkeeperController` predicts the ball position and performs a proximity-based automatic save impulse.
 - `FootballGoalTrigger` reports goals to `FootballMatchManager`, which updates the score and clock, plays assigned audio clips, and resets kickoff positions.
 
@@ -42,9 +44,10 @@ The desktop prototype uses Unity's legacy Input Manager. For Android, add a UI j
 ## Unity wiring for the match prototype
 1. Add `FootballTeamController` to a scene object; assign every controllable teammate and the match ball.
 2. Assign that team controller to `FootballTouchControls`. Connect UI buttons to `SwitchPlayer`, `PressurePressed`, and `PressureReleased`; connect pass/shoot buttons to Pointer Down and Pointer Up charge methods.
-3. Put `FootballGoalkeeperController` on a goalkeeper with a Rigidbody and assign the ball and goal-center transform.
-4. Add `FootballGoalTrigger` to each goal's trigger collider. Set `scoringTeam` to 0 or 1 and assign the same `FootballMatchManager`.
-5. Assign score/clock Text fields, audio clips, kickoff ball position, and matching player spawn transforms in the match manager Inspector.
+3. Add `FootballAnimationBridge` to each animated player, then assign that player controller and its Animator. Add Animator parameters with these exact names and types: `Speed` (Float), `Sprinting` (Bool), `HasBall` (Bool), `Pressuring` (Bool), and `ChargingKick` (Bool). Create and assign your own animation clips and transitions; this script only sends parameters.
+4. Put `FootballGoalkeeperController` on a goalkeeper with a Rigidbody and assign the ball and goal-center transform.
+5. Add `FootballGoalTrigger` to each goal's trigger collider. Set `scoringTeam` to 0 or 1 and assign the same `FootballMatchManager`.
+6. Assign score/clock Text fields, audio clips, kickoff ball position, and matching player spawn transforms in the match manager Inspector.
 
 ## Referee and restart rules
 - `FootballBoundaryTrigger` can award throw-ins, corners, goal kicks, and free kicks at Inspector-assigned restart spots.
@@ -66,3 +69,12 @@ The desktop prototype uses Unity's legacy Input Manager. For Android, add a UI j
 5. Menus, stadium, animations and online play
 
 All code and assets should be original or appropriately licensed.
+
+
+## Mobile HUD wiring
+- Assign the kick power Image (set Image Type to Filled) to `kickPowerFill`.
+- Assign optional Filled Images to `sprintStateFill` and `pressureStateFill`; they switch between empty and full while the corresponding control is held.
+- Assign optional Text fields to `kickActionLabel`, `sprintLabel`, and `pressureLabel` to display the action names and states.
+- For pass, through-pass, lofted-pass, and shot buttons, wire Pointer Down to the matching `Begin...` method and Pointer Up to `ReleaseKick`. Wire Pointer Exit to `CancelKick` if leaving the button should cancel the kick.
+- The joystick's Vector2 callback should call `Move`; its release callback should call `StopMoving`. A second joystick tap within the configured window cancels a charged kick.
+- Keep sprint and pressure buttons wired to both their Pressed and Released methods. The touch-control script manages the label and fill state; it does not create the visual UI objects automatically.
