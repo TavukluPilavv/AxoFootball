@@ -31,7 +31,7 @@ jobs:
               Path("Assets/Scripts/Football/FootballBoundaryTrigger.cs"),
               Path("Assets/Scripts/Football/FootballAnimationBridge.cs"),
               Path("Assets/Scripts/Football/FootballTackleController.cs"),
-              Path("Assets/Scripts/Football/FootballTeamSelection.cs"),
+              Path("Assets/Scripts/Football/FootballTeamSelection.cs"),\n              Path("Assets/Scripts/Football/AxoFootballStadiumBuilder.cs"),\n              Path("Assets/Scripts/Football/AxoFootballTeamIdentity.cs"),\n              Path("Assets/Scripts/Football/AxoFootballMatchPresentation.cs"),
           ]
 
           for path in files:
@@ -65,7 +65,7 @@ jobs:
               files[9]: ("class FootballBoundaryTrigger", "OnTriggerEnter", "RestartType"),
               files[10]: ("class FootballAnimationBridge", "SetFloat", "SetBool"),
               files[11]: ("class FootballTackleController", "TryTackle", "CanTackle"),
-              files[12]: ("class FootballTeamSelection", "SelectHomeTeam", "SelectAwayTeam", "ShowSelection"),
+              files[12]: ("class FootballTeamSelection", "SelectHomeTeam", "SelectAwayTeam", "ShowSelection"),\n              files[13]: ("class AxoFootballStadiumBuilder", "BuildStadium", "BuildFloodlights", "BuildPenaltyArea"),\n              files[14]: ("class AxoFootballTeamIdentity", "AXO"),\n              files[15]: ("class AxoFootballMatchPresentation", "BuildInterface", "CreateTeamButton", "ConfigurePresentation"),
           }
           for path, required_symbols in checks.items():
               source = path.read_text(encoding="utf-8")
