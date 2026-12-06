@@ -34,10 +34,17 @@ jobs:
           # Godot ile APK build alınıyor
           godot --headless --export-release "Android" build/AxoFootball.apk
 
+          # Dosya gerçekten oluştu mu kontrol edelim ve yoksa bulalım
+          echo "Oluşan APK dosyaları aranıyor:"
+          find . -name "*.apk"
+
       - name: Upload APK to Actions
         uses: actions/upload-artifact@v4
         with:
           name: AxoFootball-Android-APK
-          path: build/AxoFootball.apk
+          path: |
+            build/AxoFootball.apk
+            *.apk
+            **/*.apk
           if-no-files-found: error
           retention-days: 14
