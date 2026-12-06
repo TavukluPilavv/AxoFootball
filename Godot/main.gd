@@ -217,6 +217,11 @@ func _make_box(node_name: String, pos: Vector3, size: Vector3, color: Color) -> 
 	mesh.mesh = box
 	mesh.material_override = _material(color)
 	body.add_child(mesh)
+	var collision := CollisionShape3D.new()
+	var shape := BoxShape3D.new()
+	shape.size = size
+	collision.shape = shape
+	body.add_child(collision)
 
 func _material(color: Color) -> StandardMaterial3D:
 	var mat := StandardMaterial3D.new()
