@@ -45,7 +45,7 @@ jobs:
         shell: bash
         run: |
           yes | sdkmanager --licenses >/dev/null 2>&1 || true
-          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0" "cmdline-tools;latest" "cmake;3.10.2.4988404" "ndk;23.2.8568313"
           echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
           echo "ANDROID_SDK_ROOT=$ANDROID_HOME" >> "$GITHUB_ENV"
 
@@ -70,7 +70,7 @@ jobs:
         run: |
           set -euo pipefail
           ./Godot_v4.3-stable_linux.x86_64 --headless --editor --path Godot --quit
-          ./Godot_v4.3-stable_linux.x86_64 --headless --path Godot --export-debug Android build/AxoFootball.apk
+          ./Godot_v4.3-stable_linux.x86_64 --headless --verbose --path Godot --export-debug Android build/AxoFootball.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
